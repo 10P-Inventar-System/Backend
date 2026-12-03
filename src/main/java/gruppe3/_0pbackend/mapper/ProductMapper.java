@@ -9,18 +9,21 @@ public class ProductMapper implements Mapper<Product, ProductDTO> {
     @Override
     public ProductDTO mapTo(Product product) {
         return new ProductDTO(
+                product.getProductId(),
                 product.getName(),
-                product.getOrderStatus(),
-                product.getStockStatus()
+                product.getDescription(),
+                product.getQuantity()
         );
     }
 
     @Override
     public Product mapFrom(ProductDTO productDTO) {
-        return new Product(
-                productDTO.name(),
-                productDTO.orderStatus(),
-                productDTO.stockStatus()
-        );
+        Product product = new Product();
+
+                product.setName(productDTO.name());
+                product.setDescription(productDTO.description());
+                product.setQuantity(productDTO.quantity());
+
+        return product;
     }
 }
