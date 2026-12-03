@@ -36,5 +36,6 @@ public class ProductController {
     public ResponseEntity<ProductDTO> updateColorByName(@RequestBody ProductColorDTO productColorDTO) {
         return ResponseEntity.ok(productService.updateColorByName(productColorDTO));
     }
+    //UpdateColor sker gennem ProductColorDTO
 
 }
