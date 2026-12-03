@@ -1,5 +1,6 @@
 package gruppe3._0pbackend.controller;
 
+import gruppe3._0pbackend.model.dto.ProductColorDTO;
 import gruppe3._0pbackend.model.dto.ProductDTO;
 import gruppe3._0pbackend.service.ProductService;
 import org.springframework.http.ResponseEntity;
@@ -30,4 +31,10 @@ public class ProductController {
     public ResponseEntity<ProductDTO> updateProductByName(@RequestBody ProductDTO productDTO) {
         return ResponseEntity.ok(productService.updateProductByName(productDTO));
     }
+
+    @PutMapping("/color")
+    public ResponseEntity<ProductDTO> updateColorByName(@RequestBody ProductColorDTO productColorDTO) {
+        return ResponseEntity.ok(productService.updateColorByName(productColorDTO));
+    }
+
 }
