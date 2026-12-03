@@ -2,6 +2,7 @@ package gruppe3._0pbackend.service;
 
 import gruppe3._0pbackend.mapper.ProductMapper;
 import gruppe3._0pbackend.model.Product;
+import gruppe3._0pbackend.model.dto.ProductColorDTO;
 import gruppe3._0pbackend.model.dto.ProductDTO;
 import gruppe3._0pbackend.repository.ProductRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -50,5 +51,17 @@ public class ProductService {
     private Product findProductByName(String name) {
         return productRepository.findByName(name)
                 .orElseThrow(() -> new EntityNotFoundException("Product with that name not found."));
+    }
+
+    @Transactional
+    public ProductDTO updateColorByName(ProductColorDTO productColorDTO) {
+        Product product = findProductByName(productColorDTO.name());
+
+        product.setStockStatus(productColorDTO.stockStatus());
+
+        Product savedProduct = productRepository.save(product);
+
+        return productMapper.mapTo(savedProduct);
+
     }
 }
