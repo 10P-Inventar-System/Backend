@@ -28,13 +28,6 @@ public class ProductService {
                 .toList();
     }
 
-    public ProductDTO getById(Long id) {
-        var product = productRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Product with that id not found."));
-
-        return productMapper.mapTo(product);
-    }
-
     @Transactional
     public ProductDTO updateProductByName(ProductDTO productDTO) {
         Product product = findProductByName(productDTO.name());
