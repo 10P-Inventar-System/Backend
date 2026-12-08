@@ -1,5 +1,7 @@
 package gruppe3._0pbackend.model;
 
+import gruppe3._0pbackend.model.enums.OrderStatus;
+import gruppe3._0pbackend.model.enums.StockStatus;
 import jakarta.persistence.*;
 
 @Entity
