@@ -13,7 +13,11 @@ public class Product {
     private Long id;
 
     private String name;
+
+    @Enumerated(EnumType.STRING)
     private OrderStatus orderStatus;
+
+    @Enumerated(EnumType.STRING)
     private StockStatus stockStatus; // Color: Red, yellow, green
 
     public Product(String name, OrderStatus orderStatus, StockStatus stockStatus) {

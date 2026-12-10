@@ -24,7 +24,7 @@ public class DailySales {
     @Column(nullable = false) //sikrer at alle registrerede dage har en status.
     private DayStatus dayStatus; // gemmer om cafeen var åben eller lukket den dag.
 
-    @ElementCollection
+    @ElementCollection // fortæller JPA at vi vil gemme en samling af elementer i en separat tabel, som er relateret til DailySales. -dataene bliver fordelt på to tabeller.
     @CollectionTable(
             name = "daily_sales_items",
             joinColumns = @JoinColumn(name = "daily_sales_id")
