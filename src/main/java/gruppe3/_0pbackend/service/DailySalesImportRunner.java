@@ -2,6 +2,7 @@ package gruppe3._0pbackend.service;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
+import java.io.IOException;
 
 // kører importen af salgsdata eb enkelt gang hver gang programmet starter
 @Component
@@ -15,7 +16,6 @@ public class DailySalesImportRunner implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        int imported = importService.importAll();
-        System.out.println("Salgsdata: " + imported + " nye dage importeret.");
+        importService.importAll();
     }
 }
