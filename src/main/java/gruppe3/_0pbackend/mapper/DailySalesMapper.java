@@ -14,7 +14,7 @@ import java.util.Map;
 
 // Laver en række fra CSV-filen (DailySalesCsvDTO) om til en DailySales.
 @Component
-public class DailySalesMapper implements Mapper<DailySales, DailySalesCsvDTO> {
+public class DailySalesMapper implements MapperFrom<DailySalesCsvDTO, DailySales> {
 
     private final SalesProductRepository salesProductRepository;
 
@@ -43,11 +43,6 @@ public class DailySalesMapper implements Mapper<DailySales, DailySalesCsvDTO> {
         LocalDate date = LocalDate.parse(csv.getDate().trim(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
 
         return new DailySales(date, status, sales);
-    }
-
-    @Override
-    public DailySalesCsvDTO mapTo(DailySales dailySales) {
-        throw new UnsupportedOperationException();
     }
 
     // Lægger produktet i mappet, hvis der står et tal i CSV-filen.

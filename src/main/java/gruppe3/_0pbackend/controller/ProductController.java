@@ -1,6 +1,6 @@
 package gruppe3._0pbackend.controller;
 
-import gruppe3._0pbackend.model.dto.ProductDTO;
+import gruppe3._0pbackend.model.dto.response.ProductDTO;
 import gruppe3._0pbackend.service.ProductService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

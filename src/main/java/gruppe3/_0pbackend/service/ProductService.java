@@ -2,7 +2,7 @@ package gruppe3._0pbackend.service;
 
 import gruppe3._0pbackend.mapper.ProductMapper;
 import gruppe3._0pbackend.model.Product;
-import gruppe3._0pbackend.model.dto.ProductDTO;
+import gruppe3._0pbackend.model.dto.response.ProductDTO;
 import gruppe3._0pbackend.repository.ProductRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
