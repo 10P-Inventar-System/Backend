@@ -1,62 +1,61 @@
 package gruppe3._0pbackend.service;
 
 import com.opencsv.bean.CsvToBeanBuilder;
+import gruppe3._0pbackend.mapper.DailySalesMapper;
 import gruppe3._0pbackend.model.DailySales;
 import gruppe3._0pbackend.model.dto.DailySalesCsvDTO;
-import gruppe3._0pbackend.model.enums.DayStatus;
 import gruppe3._0pbackend.repository.DailySalesRepository;
-import org.springframework.core.io.ClassPathResource;
+import jakarta.transaction.Transactional;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+// Henter salgsdata fra CSV-filerne og gemmer dem i databasen.
 @Service
 public class DailySalesImportService {
 
-    // Deklarerer en reference til DailySalesRepository
-    // som vi kan bruge til at interagere med databasen.
     private final DailySalesRepository dailySalesRepository;
+    private final DailySalesMapper dailySalesMapper;
 
-    // Konstruktør, hvor Spring injicerer en instans af DailySalesRepository.
-    public DailySalesImportService(DailySalesRepository dailySalesRepository) {
+    public DailySalesImportService(DailySalesRepository dailySalesRepository, DailySalesMapper dailySalesMapper) {
         this.dailySalesRepository = dailySalesRepository;
+        this.dailySalesMapper = dailySalesMapper;
     }
 
-    public List<DailySalesCsvDTO> readCsvFile(String fileName) throws IOException {
-        // public: andre klasser kan tilgå metoden
-        // List<DailySalesCsvDTO>: metoden returnerer en liste med DTO-objekter
-        // String fileName: vi modtager filnavnet som parameter
-        // IOException: hvis filen ikke kan læses, sender metoden en læsefejl tilbage til den klasse der kalder metoden.
+    // Importerer alle CSV-filer i resources/salesData. Dage, der allerede ligger i databasen, springes over.
+    // Returnerer antal nye dage.
+    @Transactional
+    public int importAll() throws IOException {
+        int imported = 0;
 
-        var resource = new ClassPathResource("salesData/" + fileName); // Opretter en ClassPathResource, som repræsenterer CSV-filen
-        // hvis vi kalder metoden med filnavnet "April SQL.csv", finder Java filen
+        Resource[] files = new PathMatchingResourcePatternResolver().getResources("classpath:salesData/*.csv");
 
-        try (var reader = new InputStreamReader( // Her åbner vi filen og læser den som tekst med UTF-8 encoding.
-                resource.getInputStream(), StandardCharsets.UTF_8)) {
+        for (Resource file : files) {
+            for (DailySalesCsvDTO csvRow : readCsv(file)) {
+                DailySales day = dailySalesMapper.mapFrom(csvRow); // CSV-række --> DailySales
 
-            return new CsvToBeanBuilder<DailySalesCsvDTO>(reader) // Starter opbygningen af CSV-læseren.
-                    .withType(DailySalesCsvDTO.class) // fortæller OpenCSV, at hver række skal mappes til et DailySalesCsvDTO-objekt.
-                    .withSeparator(',') // fortæller, at kollonerne i CSV-filen er adskilt med komma.
-                    .withIgnoreLeadingWhiteSpace(true) // ignorer mellemrum i starten af kolonneværdierne.
-                    .build() // færdiggør opsætningen af CSV-læseren.
-                    .parse(); // Læser filen og returnerer en liste med DTO-objekter.
+                if (dailySalesRepository.findByDate(day.getDate()).isEmpty()) {
+                    dailySalesRepository.save(day);
+                    imported++;
+                }
+            }
+        }
+        return imported;
+    }
 
+    // Læser én CSV-fil og returnerer én DTO pr. række.
+    private List<DailySalesCsvDTO> readCsv(Resource file) throws IOException {
+        try (var reader = new InputStreamReader(file.getInputStream(), StandardCharsets.UTF_8)) {
+            return new CsvToBeanBuilder<DailySalesCsvDTO>(reader)
+                    .withType(DailySalesCsvDTO.class)
+                    .withSeparator(',')
+                    .build()
+                    .parse();
         }
     }
-
-    private DailySales convertToEntity(DailySalesCsvDTO csvDTO) {
-
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy"); // fortæller Java hvilken dataformat CSV filerne bruger.
-
-        LocalDate date = LocalDate.parse(csvDTO.getDate(), formatter); // konverterer tekst/String datoerne til en rigtig dato, som Java kan forstå.
-
-        DayStatus dayStatus = DayStatus.valueOf(csvDTO.getStatus().trim()); // status i CSV filerne er teskt/String OPEN/CLOSED --> her konverterer vi det til vores enum DayStatus.
-
-    }
 }
-

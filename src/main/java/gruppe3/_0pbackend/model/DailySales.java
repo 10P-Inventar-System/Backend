@@ -24,16 +24,19 @@ public class DailySales {
     @Column(nullable = false) //sikrer at alle registrerede dage har en status.
     private DayStatus dayStatus; // gemmer om cafeen var åben eller lukket den dag.
 
+    // Antal solgte pr. salgsprodukt den dag. Nøglen er nu en rigtig SalesProduct (fremmednøgle sales_product_id),
+    // så salgstallene kan kobles til produkter og senere til forbrug (ProductConsumption).
+    // En lukket dag har et tomt map.
     @ElementCollection
     @CollectionTable(
             name = "daily_sales_items",
             joinColumns = @JoinColumn(name = "daily_sales_id")
     )
-    @MapKeyColumn(name = "product_name")
+    @MapKeyJoinColumn(name = "sales_product_id")
     @Column(name = "quantity_sold")
-    private Map<String, Integer> salesMap;
+    private Map<SalesProduct, Integer> salesMap;
 
-    public DailySales(LocalDate date, DayStatus dayStatus, Map<String, Integer> salesMap) {
+    public DailySales(LocalDate date, DayStatus dayStatus, Map<SalesProduct, Integer> salesMap) {
         this.date = date;
         this.dayStatus = dayStatus;
         this.salesMap = new HashMap<>(salesMap);
@@ -63,8 +66,13 @@ public class DailySales {
         return id;
     }
 
+    public Map<SalesProduct, Integer> getSalesMap() {
+        return salesMap;
+    }
+
+    // Antal solgt af ét produkt ud fra navn (fx "Espresso"). Returnerer null, hvis produktet ikke blev solgt den dag.
     public Integer getProductSaleAmount(String productName) {
-        return salesMap.get(productName);
+        return salesMap.get(new SalesProduct(productName));
     }
 
     public List<Integer> getAllSaleAmounts() {
