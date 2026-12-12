@@ -27,10 +27,17 @@ public class DataInitializer implements CommandLineRunner {
         createProduct("Espressobønner", 3000, ConsumptionUnit.GRAM, 500);
         createProduct("Filterbønner", 3000, ConsumptionUnit.GRAM, 500);
 
+        createProduct("Vanilje sirup", 1000, ConsumptionUnit.ML, 1000);
+        createProduct("Karamel sirup", 1000, ConsumptionUnit.ML, 1000);
+
         createProduct("Stor papkop", 400, ConsumptionUnit.STK, 1);
         createProduct("Mellem papkop", 400, ConsumptionUnit.STK, 1);
         createProduct("Lille papkop", 400, ConsumptionUnit.STK, 1);
         createProduct("Plastkop", 400, ConsumptionUnit.STK, 1);
+
+        createProduct("Store låg", 400, ConsumptionUnit.STK, 1);
+        createProduct("Mellem låg", 400, ConsumptionUnit.STK, 1);
+        createProduct("Plastlåg", 400, ConsumptionUnit.STK, 1);
 
         createProduct("Rørsukker", 400, ConsumptionUnit.STK, 1);
         createProduct("Rørepinde", 500, ConsumptionUnit.STK, 1);
