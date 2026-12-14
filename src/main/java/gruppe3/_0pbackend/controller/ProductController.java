@@ -30,4 +30,9 @@ public class ProductController {
     public ResponseEntity<ProductDTO> updateProductByName(@RequestBody ProductDTO productDTO) {
         return ResponseEntity.ok(productService.updateProductByName(productDTO));
     }
+
+    @PostMapping("/receive/{name}")
+    public ResponseEntity<ProductDTO> receiveProduct(@PathVariable("name") String name) {
+        return ResponseEntity.ok(productService.receivedProduct(name));
+    }
 }
