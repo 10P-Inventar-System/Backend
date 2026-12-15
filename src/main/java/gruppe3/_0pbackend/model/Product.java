@@ -5,6 +5,9 @@ import gruppe3._0pbackend.model.enums.OrderStatus;
 import gruppe3._0pbackend.model.enums.StockStatus;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "products")
 public class Product {
@@ -27,6 +30,9 @@ public class Product {
 
     @Enumerated(EnumType.STRING)
     private StockStatus stockStatus; // Color: Red, yellow, green
+
+    @OneToMany(mappedBy = "product")
+    private List<ProductConsumption> consumptions = new ArrayList<>();
 
     public Product(String name, double quantity, ConsumptionUnit unit, double packageSize, OrderStatus orderStatus, StockStatus stockStatus) {
         this.name = name;
@@ -90,5 +96,9 @@ public class Product {
 
     public void setStockStatus(StockStatus stockStatus) {
         this.stockStatus = stockStatus;
+    }
+
+    public List<ProductConsumption> getConsumptions() {
+        return consumptions;
     }
 }
