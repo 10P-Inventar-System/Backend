@@ -35,4 +35,10 @@ public class ProductController {
     public ResponseEntity<ProductDTO> receiveProduct(@PathVariable("name") String name) {
         return ResponseEntity.ok(productService.receivedProduct(name));
     }
+
+    @PostMapping("/calculate")
+    public void calculateService() {
+        productService.calculateStatus();
+    }
+
 }

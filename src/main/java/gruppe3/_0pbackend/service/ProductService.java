@@ -29,7 +29,6 @@ public class ProductService {
     @Transactional
     public List<ProductDTO> getAll() {
         List<Product> products = productRepository.findAll();
-        stockStatusService.updateStockStatuses(products);
 
         return products.stream()
                 .map(productMapper::mapTo)
@@ -40,8 +39,6 @@ public class ProductService {
     public ProductDTO getById(Long id) {
         var product = productRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Product with that id not found."));
-
-        stockStatusService.updateStockStatuses(List.of(product));
 
         return productMapper.mapTo(product);
     }
@@ -57,6 +54,7 @@ public class ProductService {
 
         return productMapper.mapTo(savedProduct);
     }
+
     @Transactional
     public ProductDTO receivedProduct(String name) {
         Product product = findProductByName(name);
@@ -73,6 +71,11 @@ public class ProductService {
 
         return productMapper.mapTo(savedProduct);
     }
+
+    public void calculateStatus() {
+        stockStatusService.updateStockStatuses(productRepository.findAll());
+    }
+
     private Product findProductByName(String name) {
         return productRepository.findByName(name)
                 .orElseThrow(() -> new EntityNotFoundException("Product with that name not found."));
