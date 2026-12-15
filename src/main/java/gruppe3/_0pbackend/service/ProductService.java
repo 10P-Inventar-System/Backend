@@ -17,22 +17,31 @@ public class ProductService {
 
     private final ProductRepository productRepository;
     private final ProductMapper productMapper;
+    private final StockStatusService stockStatusService;
 
-    public ProductService(ProductRepository productRepository, ProductMapper productMapper) {
+    public ProductService(ProductRepository productRepository, ProductMapper productMapper,
+                          StockStatusService stockStatusService) {
         this.productRepository = productRepository;
         this.productMapper = productMapper;
+        this.stockStatusService = stockStatusService;
     }
 
+    @Transactional
     public List<ProductDTO> getAll() {
-        return productRepository.findAll()
-                .stream()
+        List<Product> products = productRepository.findAll();
+        stockStatusService.updateStockStatuses(products);
+
+        return products.stream()
                 .map(productMapper::mapTo)
                 .toList();
     }
 
+    @Transactional
     public ProductDTO getById(Long id) {
         var product = productRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Product with that id not found."));
+
+        stockStatusService.updateStockStatuses(List.of(product));
 
         return productMapper.mapTo(product);
     }
